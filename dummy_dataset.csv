@@ -1,0 +1,11 @@
+id,keywords,intent_keywords,weight,column_name,intent_query_logic,active_flag,deleted_flag,created_at,source,base_query
+1,cloud service providers,Cloud Services,1.0,Contract_Overview,Contract_Overview LIKE '%Cloud%' OR Contract_Overview LIKE '%AWS%' OR Contract_Overview LIKE '%Azure%',1,0,2025-01-01,Synthetic,select * from vendors_demo
+2,AI solution vendors,Artificial Intelligence,1.0,Contract_Overview,Contract_Overview LIKE '%Artificial Intelligence%' OR Contract_Overview LIKE '%Machine Learning%',1,0,2025-01-01,Synthetic,select * from vendors_demo
+3,active vendors,Active Contracts,1.0,Active_status,Active_status = 1,1,0,2025-01-01,Synthetic,select * from vendors_demo
+4,certified vendors,Certified Vendors,1.0,hub_certified,hub_certified = 1,1,0,2025-01-01,Synthetic,select * from vendors_demo
+5,female owned vendors,Woman-Owned,1.0,Hub_Type,Hub_Type = 'Woman Owned Female',1,0,2025-01-01,Synthetic,select * from vendors_demo
+6,cybersecurity vendors,Cybersecurity,1.0,Contract_Overview,Contract_Overview LIKE '%Cybersecurity%' OR Contract_Overview LIKE '%Security%',1,0,2025-01-01,Synthetic,select * from vendors_demo
+7,ERP vendors,ERP Services,1.0,Contract_Overview,Contract_Overview LIKE '%ERP%' OR Contract_Overview LIKE '%Enterprise Resource Planning%',1,0,2025-01-01,Synthetic,select * from vendors_demo
+8,top revenue vendors,Highest Revenue,1.0,sales_2024,SELECT TOP 5 * FROM vendors_demo ORDER BY sales_2024 DESC,1,0,2025-01-01,Synthetic,select * from vendors_demo
+9,vendor contact details,Contact Info,1.0,Vendor_Name,SELECT Vendor_Name, Vendor_Contact_Name, Vendor_Contact_Email, Vendor_Contact_Phone FROM vendors_demo,1,0,2025-01-01,Synthetic,select * from vendors_demo
+10,vendors with missing email,Missing Contacts,1.0,Vendor_Contact_Email,Vendor_Contact_Email IS NULL,1,0,2025-01-01,Synthetic,select * from vendors_demo
